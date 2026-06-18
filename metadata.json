@@ -1,0 +1,6 @@
+{
+  "name": "Eduattend Pro",
+  "description": "Frontend layout and content structure for isomorphic student and teacher portals of the Eduattend Pro system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
