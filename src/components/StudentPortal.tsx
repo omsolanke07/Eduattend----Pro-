@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Sidebar from './Sidebar';
 import Navbar from './Navbar';
+import { useAuth } from '../context/AuthContext';
 import DashboardCard from './DashboardCard';
 import ProfileCard from './ProfileCard';
 import EmptyState from './EmptyState';
@@ -24,6 +25,11 @@ interface StudentPortalProps {
 
 export default function StudentPortal({ onLogout }: StudentPortalProps) {
   const [activeTab, setActiveTab] = useState('dashboard');
+  const { profile } = useAuth();
+
+  const fullName = profile?.full_name || 'Anonymous Student';
+  const rollNumber = profile?.student?.roll_number || 'N/A';
+  const department = profile?.student?.department || 'N/A';
 
   return (
     <div className="min-h-screen bg-slate-50 flex">
@@ -59,9 +65,9 @@ export default function StudentPortal({ onLogout }: StudentPortalProps) {
                     </p>
                   </div>
                 </div>
-                <div className="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-850 border border-slate-800">
-                  <span className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse"></span>
-                  <span className="text-[10px] font-mono text-slate-400 font-bold tracking-wider uppercase">Awaiting hook</span>
+                <div className="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950 border border-emerald-800">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span className="text-[10px] font-mono text-emerald-450 font-bold tracking-wider uppercase">Session Active</span>
                 </div>
               </div>
 
@@ -70,52 +76,51 @@ export default function StudentPortal({ onLogout }: StudentPortalProps) {
                 
                 {/* 1. Profile Container (Left Column, taking md:col-span-3, md:row-span-3) */}
                 <DashboardCard 
-                  title="1. Profile Container" 
-                  subtitle="Unbound identity container"
+                  title="1. Student Profile" 
+                  subtitle="Active student identity parameters"
                   badge="Student Info"
                   id="student-profile-container"
                   dotColor="bg-indigo-500"
                   className="col-span-12 md:col-span-3 md:row-span-3 flex flex-col justify-between"
                 >
                   <div className="space-y-4 flex-1 flex flex-col justify-between py-2">
-                    {/* Profile Image Area */}
-                    <div className="flex items-center justify-center">
-                      <div className="relative group">
-                        <div className="w-24 h-24 rounded-full bg-slate-50 border-2 border-dashed border-slate-200 flex items-center justify-center text-slate-350 text-xs text-center p-4">
-                          Profile Image Area
-                        </div>
+                    {/* Profile Initials Display */}
+                    <div className="flex items-center justify-center text-center">
+                      <div className="w-24 h-24 rounded-full bg-slate-50 border-2 border-dashed border-indigo-200 flex flex-col items-center justify-center text-indigo-650 font-extrabold text-lg shadow-inner">
+                        {fullName.charAt(0).toUpperCase()}
+                        <span className="text-[9px] text-slate-400 font-normal tracking-wide mt-1 uppercase">{profile?.student?.academic_year || 'Active'}</span>
                       </div>
                     </div>
 
                     {/* Info Fields */}
-                    <div className="space-y-3 mt-2 bg-slate-50/50 p-4 rounded-xl border border-slate-100">
+                    <div className="space-y-3 mt-2 bg-slate-50/55 p-4 rounded-xl border border-slate-100">
                       {/* Name Field Container */}
                       <div>
                         <span className="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">
-                          Name Field Container
+                          Full Name
                         </span>
-                        <div className="h-9 border border-slate-100 bg-white rounded-lg px-3 flex flex-col justify-center text-xs font-mono text-slate-400 select-none">
-                          [Awaiting API Bind]
+                        <div className="h-9 border border-slate-100 bg-white rounded-lg px-3 flex flex-col justify-center text-xs font-semibold text-slate-800 select-none overflow-hidden text-ellipsis whitespace-nowrap">
+                          {fullName}
                         </div>
                       </div>
 
                       {/* Roll Number Field Container */}
                       <div>
                         <span className="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">
-                          Roll Number Field Container
+                          Roll Number
                         </span>
-                        <div className="h-9 border border-slate-100 bg-white rounded-lg px-3 flex flex-col justify-center text-xs font-mono text-slate-400 select-none">
-                          [Awaiting API Bind]
+                        <div className="h-9 border border-slate-100 bg-white rounded-lg px-3 flex flex-col justify-center text-xs font-mono font-bold text-slate-700 select-none">
+                          {rollNumber}
                         </div>
                       </div>
 
                       {/* Department Field Container */}
                       <div>
                         <span className="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">
-                          Department Field Container
+                          Department
                         </span>
-                        <div className="h-9 border border-slate-100 bg-white rounded-lg px-3 flex flex-col justify-center text-xs font-mono text-slate-400 select-none">
-                          [Awaiting API Bind]
+                        <div className="h-9 border border-slate-100 bg-white rounded-lg px-3 flex flex-col justify-center text-xs font-semibold text-slate-600 select-none">
+                          {department}
                         </div>
                       </div>
                     </div>

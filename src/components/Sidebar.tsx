@@ -9,7 +9,9 @@ import {
   Users, 
   BarChart3, 
   ClipboardCheck,
-  GraduationCap
+  GraduationCap,
+  BookOpen,
+  School
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -33,8 +35,10 @@ export default function Sidebar({ role, activeTab, onTabChange, onLogout }: Side
     } else {
       return [
         { id: 'dashboard', name: 'Dashboard', icon: LayoutDashboard },
-        { id: 'mark-attendance', name: 'Mark Attendance', icon: ClipboardCheck },
+        { id: 'subjects', name: 'Subjects', icon: BookOpen },
+        { id: 'classes', name: 'Classes', icon: School },
         { id: 'students', name: 'Students', icon: Users },
+        { id: 'mark-attendance', name: 'Attendance', icon: ClipboardCheck },
         { id: 'reports', name: 'Reports', icon: BarChart3 },
         { id: 'settings', name: 'Settings', icon: Settings },
       ];
